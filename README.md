@@ -1,10 +1,10 @@
 # BigQuery Fashion Data Warehouse
 
-A small data warehouse built on **Google BigQuery** from the public `thelook_ecommerce` dataset (a fashion e-commerce shop), with a **Looker Studio** dashboard on top.
+A small data warehouse built on **Google BigQuery** from the public `thelook_ecommerce` dataset (a fashion e-commerce shop), with a **Data Studio** dashboard on top (Google's BI tool, called Looker Studio from 2022 to April 2026).
 
 ## Architecture
 ```
-bigquery-public-data.thelook_ecommerce  ──(ELT in SQL)──▶  fashion_dw (star schema)  ──▶  vw_monthly_sales  ──▶  Looker Studio
+bigquery-public-data.thelook_ecommerce  ──(ELT in SQL)──▶  fashion_dw (star schema)  ──▶  vw_monthly_sales  ──▶  Data Studio
 ```
 
 **Star schema (dataset `fashion_dw`)**
@@ -32,7 +32,7 @@ bigquery-public-data.thelook_ecommerce  ──(ELT in SQL)──▶  fashion_dw 
 | `sql/05_query_optimisation.sql` | `SELECT *` vs targeted columns on the clustered key (bytes processed) |
 | `sql/06_window_functions.sql` | Top 3 products per category (`RANK`), monthly running total |
 
-## Dashboard (Looker Studio)
+## Dashboard (Data Studio)
 **Live report:** https://datastudio.google.com/reporting/6e747065-738f-406e-91f2-892ffe52f527
 
 Scorecards (revenue, margin, orders), monthly revenue trend, revenue share by department, revenue by category, category × department table, with department and category filters.
@@ -43,4 +43,4 @@ PDF export of the report: [reports/Fashion_Sales_Dashboard.pdf](reports/Fashion_
 ![Revenue by category](screenshots/dashboard_categories.png)
 
 ## Stack
-Google Cloud Platform · BigQuery · SQL · Looker Studio
+Google Cloud Platform · BigQuery · SQL · Data Studio
